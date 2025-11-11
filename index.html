@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aros Yamphu Rai - Personal Website</title>
+<style>
+  :root {
+    --bg-color: radial-gradient(circle at top, #001f3f, #001020 80%);
+    --text-color: #ffffff;
+    --accent: #00e6ff;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --shadow: rgba(0, 255, 255, 0.3);
+  }
+
+  body.light {
+    --bg-color: linear-gradient(135deg, #e0f7fa, #f0f0f0);
+    --text-color: #111;
+    --accent: #0097a7;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --shadow: rgba(0, 0, 0, 0.1);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    transition: 0.5s ease;
+  }
+
+  header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.05);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+  }
+
+  header h2 {
+    color: var(--accent);
+    font-weight: 600;
+    text-shadow: 0 0 10px var(--accent);
+  }
+
+  nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: 0.3s;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  .toggle-btn {
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    padding: 6px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .toggle-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .container {
+    margin-top: 100px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 90%;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 8px 25px var(--shadow);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1.2s ease-in-out;
+    transition: 0.5s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 20px var(--accent);
+    object-fit: cover;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  h1 {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent);
+  }
+
+  h3 {
+    font-weight: normal;
+    color: #ccc;
+  }
+
+  .typing {
+    font-size: 16px;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid var(--accent);
+    width: 0;
+    margin: 10px auto 20px;
+    animation: typing 4s steps(40) 1s forwards, blink 0.7s step-end infinite;
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 240px; }
+  }
+
+  @keyframes blink {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--accent); }
+  }
+
+  .values span, .services span {
+    display: inline-block;
+    margin: 5px;
+    background: rgba(0, 230, 255, 0.15);
+    padding: 6px 12px;
+    border-radius: 15px;
+    border: 1px solid var(--accent);
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .values span:hover, .services span:hover {
+    background: var(--accent);
+    color: #000;
+    transform: scale(1.05);
+  }
+
+  .contact {
+    margin-top: 20px;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  a:hover {
+    text-shadow: 0 0 10px var(--accent);
+  }
+
+  button {
+    margin-top: 25px;
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px var(--accent);
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--accent);
+  }
+
+  footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 600px) {
+    header h2 { font-size: 18px; }
+    .card { padding: 25px 15px; }
+    .typing { font-size: 14px; width: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Aros YR</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#values">Values</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="toggle-btn" onclick="toggleTheme()">🌙</button>
+</header>
+
+<section id="home" class="container">
+  <div class="card">
+    <img src="image.jpg" alt="Profile Picture">
+    <h1>Aros Yamphu Rai</h1>
+    <h3>Class 12 | Student</h3>
+    <div class="typing">AI Enthusiast | Transparent | Growth-Oriented</div>
+
+    <div class="info">
+      <p><strong>Address:</strong> Dhankuta, Nepal</p>
+      <p><strong>Role:</strong> Student</p>
+    </div>
+  </div>
+</section>
+
+<section id="values" class="container">
+  <div class="card">
+    <h2>Core Values</h2>
+    <div class="values">
+      <span>Transparent</span>
+      <span>Truth-Driven</span>
+      <span>Collaboration</span>
+      <span>Audacious</span>
+      <span>Growth-Oriented</span>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="container">
+  <div class="card">
+    <h2>My Service</h2>
+    <div class="services">
+      <span>AI Teaching</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="container">
+  <div class="card">
+    <h2>Contact Me</h2>
+    <p><strong>Phone:</strong> 9820390961</p>
+    <p><strong>Facebook:</strong> <a href="#" target="_blank">Visit Profile</a></p>
+    <button onclick="showMessage()">Say Hi 👋</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Aros Yamphu Rai | Built with ❤️ using HTML, CSS & JS</p>
+</footer>
+
+<script>
+  // Dark / Light Mode Toggle
+  function toggleTheme() {
+    document.body.classList.toggle("light");
+    const btn = document.querySelector(".toggle-btn");
+    btn.textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
+  }
+
+  // Greeting Button
+  function showMessage() {
+    alert("👋 Hello! Thanks for visiting Aros Yamphu Rai’s website!");
+  }
+</script>
+
+</body>
+</html>
